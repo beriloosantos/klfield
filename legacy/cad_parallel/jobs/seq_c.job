@@ -1,0 +1,25 @@
+#!/bin/bash
+#−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−
+#PBS -N seq
+#PBS -o seq.out
+#PBS -e seq.err
+#PBS -l walltime=3:00:00
+#−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−
+
+#PBS -l nodes=compute-1-0:ppn=1
+
+cd $PBS_0_WORKDIR
+
+cat $PBS_NODEFILE
+
+/home/berilo/scripts_CAD/covmat_seq
+/home/berilo/scripts_CAD/covmat_seq
+/home/berilo/scripts_CAD/covmat_seq
+/home/berilo/scripts_CAD/covmat_seq
+/home/berilo/scripts_CAD/covmat_seq
+/home/berilo/scripts_CAD/covmat_seq
+/home/berilo/scripts_CAD/covmat_seq
+/home/berilo/scripts_CAD/covmat_seq
+/home/berilo/scripts_CAD/covmat_seq
+/home/berilo/scripts_CAD/covmat_seq
+

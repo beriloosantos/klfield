@@ -1,0 +1,25 @@
+#!/bin/bash
+#−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−
+#PBS -N omp4
+#PBS -o omp4.out
+#PBS -e omp4.err
+#PBS -l walltime=3:00:00
+#−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−
+
+#PBS -l nodes=compute-1-0:ppn=4
+
+cd $PBS_0_WORKDIR
+
+cat $PBS_NODEFILE
+
+/home/berilo/scripts_CAD/covmat_omp 4
+/home/berilo/scripts_CAD/covmat_omp 4
+/home/berilo/scripts_CAD/covmat_omp 4
+/home/berilo/scripts_CAD/covmat_omp 4
+/home/berilo/scripts_CAD/covmat_omp 4
+/home/berilo/scripts_CAD/covmat_omp 4
+/home/berilo/scripts_CAD/covmat_omp 4
+/home/berilo/scripts_CAD/covmat_omp 4
+/home/berilo/scripts_CAD/covmat_omp 4
+/home/berilo/scripts_CAD/covmat_omp 4
+

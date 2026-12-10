@@ -1,0 +1,17 @@
+#!/bin/bash
+#−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−
+# cuda-cad
+#PBS -N cuda
+#PBS -o cuda.out
+#PBS -e cuda.err
+#PBS -l walltime=1:30:00
+#−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−
+
+#PBS -l nodes=compute-1-0:ppn=128
+
+cd $PBS_0_WORKDIR
+
+cat $PBS_NODEFILE
+
+/home/berilo/scripts_CAD/covmat_cuda
+

@@ -1,0 +1,4 @@
+dimension: 3
+num_vertices: 1786
+num_cells: 6395
+dof_coordinates_shape: (1786, 3)

@@ -1,0 +1,25 @@
+#!/bin/bash
+#−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−
+#PBS -N omp32
+#PBS -o omp32.out
+#PBS -e omp32.err
+#PBS -l walltime=3:00:00
+#−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−
+
+#PBS -l nodes=compute-1-0:ppn=32
+
+cd $PBS_0_WORKDIR
+
+cat $PBS_NODEFILE
+
+/home/berilo/scripts_CAD/covmat_omp 32
+/home/berilo/scripts_CAD/covmat_omp 32
+/home/berilo/scripts_CAD/covmat_omp 32
+/home/berilo/scripts_CAD/covmat_omp 32
+/home/berilo/scripts_CAD/covmat_omp 32
+/home/berilo/scripts_CAD/covmat_omp 32
+/home/berilo/scripts_CAD/covmat_omp 32
+/home/berilo/scripts_CAD/covmat_omp 32
+/home/berilo/scripts_CAD/covmat_omp 32
+/home/berilo/scripts_CAD/covmat_omp 32
+

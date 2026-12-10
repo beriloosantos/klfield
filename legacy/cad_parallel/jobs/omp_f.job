@@ -1,0 +1,55 @@
+#!/bin/bash
+#−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−
+#PBS -N omp_f
+#PBS -o omp_f.out
+#PBS -e omp_f.err
+#PBS -l walltime=15:00:00
+#−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−
+
+#PBS -l nodes=compute-1-0:ppn=128
+
+cd $PBS_0_WORKDIR
+
+cat $PBS_NODEFILE
+
+/home/berilo/scripts_CAD/covmat_omp 1
+/home/berilo/scripts_CAD/covmat_omp 1
+/home/berilo/scripts_CAD/covmat_omp 1
+/home/berilo/scripts_CAD/covmat_omp 1
+/home/berilo/scripts_CAD/covmat_omp 1
+/home/berilo/scripts_CAD/covmat_omp 2
+/home/berilo/scripts_CAD/covmat_omp 2
+/home/berilo/scripts_CAD/covmat_omp 2
+/home/berilo/scripts_CAD/covmat_omp 2
+/home/berilo/scripts_CAD/covmat_omp 2
+/home/berilo/scripts_CAD/covmat_omp 4
+/home/berilo/scripts_CAD/covmat_omp 4
+/home/berilo/scripts_CAD/covmat_omp 4
+/home/berilo/scripts_CAD/covmat_omp 4
+/home/berilo/scripts_CAD/covmat_omp 4
+/home/berilo/scripts_CAD/covmat_omp 8
+/home/berilo/scripts_CAD/covmat_omp 8
+/home/berilo/scripts_CAD/covmat_omp 8
+/home/berilo/scripts_CAD/covmat_omp 8
+/home/berilo/scripts_CAD/covmat_omp 8
+/home/berilo/scripts_CAD/covmat_omp 16
+/home/berilo/scripts_CAD/covmat_omp 16
+/home/berilo/scripts_CAD/covmat_omp 16
+/home/berilo/scripts_CAD/covmat_omp 16
+/home/berilo/scripts_CAD/covmat_omp 16
+/home/berilo/scripts_CAD/covmat_omp 32
+/home/berilo/scripts_CAD/covmat_omp 32
+/home/berilo/scripts_CAD/covmat_omp 32
+/home/berilo/scripts_CAD/covmat_omp 32
+/home/berilo/scripts_CAD/covmat_omp 32
+/home/berilo/scripts_CAD/covmat_omp 64
+/home/berilo/scripts_CAD/covmat_omp 64
+/home/berilo/scripts_CAD/covmat_omp 64
+/home/berilo/scripts_CAD/covmat_omp 64
+/home/berilo/scripts_CAD/covmat_omp 64
+/home/berilo/scripts_CAD/covmat_omp 128
+/home/berilo/scripts_CAD/covmat_omp 128
+/home/berilo/scripts_CAD/covmat_omp 128
+/home/berilo/scripts_CAD/covmat_omp 128
+/home/berilo/scripts_CAD/covmat_omp 128
+

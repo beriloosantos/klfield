@@ -1,0 +1,35 @@
+# environments and build artifacts
+.venv/
+build/
+_skbuild/
+dist/
+*.so
+*.egg-info/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# generated results (benchmark outputs, caches, renders); publish large files as release assets
+outputs/
+*.npz
+presentation/*.mp4
+presentation/logs/
+presentation/quadro_*.png
+
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+
+# not for the public repository
+# published papers (copyright of the publishers)
+docs/references/
+# conference paper under review
+MACI_2027/
+plan.txt
+PLAN.md

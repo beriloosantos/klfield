@@ -1,0 +1,25 @@
+#!/bin/bash
+#−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−
+#PBS -N mpi2
+#PBS -o mpi2.out
+#PBS -e mpi2.err
+#PBS -l walltime=3:00:00
+#−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−
+
+#PBS -l nodes=compute-1-0:ppn=2
+
+cd $PBS_0_WORKDIR
+
+cat $PBS_NODEFILE
+
+prun /home/berilo/scripts_CAD/covmat_mpi
+prun /home/berilo/scripts_CAD/covmat_mpi
+prun /home/berilo/scripts_CAD/covmat_mpi
+prun /home/berilo/scripts_CAD/covmat_mpi
+prun /home/berilo/scripts_CAD/covmat_mpi
+prun /home/berilo/scripts_CAD/covmat_mpi
+prun /home/berilo/scripts_CAD/covmat_mpi
+prun /home/berilo/scripts_CAD/covmat_mpi
+prun /home/berilo/scripts_CAD/covmat_mpi
+prun /home/berilo/scripts_CAD/covmat_mpi
+

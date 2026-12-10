@@ -1,0 +1,25 @@
+#!/bin/bash
+#−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−
+#PBS -N mpi128
+#PBS -o mpi128.out
+#PBS -e mpi128.err
+#PBS -l walltime=3:00:00
+#−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−
+
+#PBS -l nodes=compute-1-0:ppn=128
+
+cd $PBS_0_WORKDIR
+
+cat $PBS_NODEFILE
+
+prun /home/berilo/scripts_CAD/covmat_mpi
+prun /home/berilo/scripts_CAD/covmat_mpi
+prun /home/berilo/scripts_CAD/covmat_mpi
+prun /home/berilo/scripts_CAD/covmat_mpi
+prun /home/berilo/scripts_CAD/covmat_mpi
+prun /home/berilo/scripts_CAD/covmat_mpi
+prun /home/berilo/scripts_CAD/covmat_mpi
+prun /home/berilo/scripts_CAD/covmat_mpi
+prun /home/berilo/scripts_CAD/covmat_mpi
+prun /home/berilo/scripts_CAD/covmat_mpi
+

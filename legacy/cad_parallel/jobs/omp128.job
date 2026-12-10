@@ -1,0 +1,25 @@
+#!/bin/bash
+#−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−
+#PBS -N omp128
+#PBS -o omp128.out
+#PBS -e omp128.err
+#PBS -l walltime=3:00:00
+#−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−−
+
+#PBS -l nodes=compute-1-0:ppn=128
+
+cd $PBS_0_WORKDIR
+
+cat $PBS_NODEFILE
+
+/home/berilo/scripts_CAD/covmat_omp 128
+/home/berilo/scripts_CAD/covmat_omp 128
+/home/berilo/scripts_CAD/covmat_omp 128
+/home/berilo/scripts_CAD/covmat_omp 128
+/home/berilo/scripts_CAD/covmat_omp 128
+/home/berilo/scripts_CAD/covmat_omp 128
+/home/berilo/scripts_CAD/covmat_omp 128
+/home/berilo/scripts_CAD/covmat_omp 128
+/home/berilo/scripts_CAD/covmat_omp 128
+/home/berilo/scripts_CAD/covmat_omp 128
+

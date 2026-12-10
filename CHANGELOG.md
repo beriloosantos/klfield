@@ -1,0 +1,35 @@
+# Changelog
+
+All notable changes to klfield are listed here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
+[semantic versioning](https://semver.org/) (0.x: the API may still change).
+
+## [Unreleased]
+
+## [0.1.0]
+
+First public release.
+
+### Added
+- `kf.solve`: P1 Galerkin KL eigenproblem on 1D/2D/3D simplex meshes, with
+  consistent, lumped or user-supplied mass matrices.
+- Eigensolvers: dense LAPACK (`eigh`), block Krylov with M-inner-product
+  Rayleigh-Ritz and thick restart (`block`), ARPACK (`lanczos`); `auto` picks
+  `eigh` up to 1000 nodes or for many modes (n_modes > n/20), `block` otherwise.
+- Matrix-free covariance products in C++/OpenMP (32 x 128 tiles) and CUDA through
+  CuPy/NVRTC, in double or mixed precision.
+- Covariances: squared exponential, exponential, Matérn 3/2 and 5/2, rational
+  quadratic, user isotropic (`Isotropic`, tabulated at compiled speed) and fully
+  general (`Callable`); anisotropic length scales; `from_legacy` for the kernel of
+  the earlier scripts.
+- `KLExpansion`: sampling with user germs, `variance_fraction` from the operator
+  trace, `truncate`, Nyström `evaluate_modes`, save/load.
+- Vector fields with correlated components (`vector_kl`).
+- `klfield.fem` (P1 stiffness, gradients, Dirichlet solves), mesh I/O through
+  meshio, VTU output.
+- Applications: log-normal permeability, left-ventricle meshes and rule-based
+  fibres, fibre perturbation and dispersion metrics.
+- Demos (scripts and notebooks), examples, benchmarks, tests.
+
+[Unreleased]: https://github.com/beriloosantos/klfield/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/beriloosantos/klfield/releases/tag/v0.1.0

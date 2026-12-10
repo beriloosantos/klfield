@@ -1,0 +1,4 @@
+dimension: 2
+num_vertices: 161
+num_cells: 132
+dof_coordinates_shape: (161, 2)

@@ -1,0 +1,4 @@
+dimension: 1
+num_vertices: 23
+num_cells: 22
+dof_coordinates_shape: (23, 1)
