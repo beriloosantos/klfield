@@ -5,7 +5,6 @@ reference and regression comparison. Do not import them from the package.
 
 | Folder | Origin | What it is |
 |---|---|---|
-| `cad_parallel/` | course project, Dec 2024 - Jan 2025 (public: https://github.com/beriloosantos/parallel_programming) | Covariance matrix and KL in Python, C (seq/OpenMP/MPI) and CUDA, from the CAD course report. `jobs/` holds the cluster SLURM scripts |
 | `cardiac_lv/` | 2021 scripts | LV mesh, ldrb fibres, KL fibre perturbation, MDI/HA metrics (FEniCS 2019 + pulse + ldrb) |
 | `cardiac_3d_monodomain/` | 2021 scripts | Hand-written FE + KL fibres + monodomain (Mitchell-Schaeffer) |
 | `porous_media_pce/` | MSc scripts | KL of log-permeability (SPE10) for PCE studies |
