@@ -87,8 +87,9 @@ This formulation, with the covariance matrix stored and the full spectrum
 computed, was used in our earlier work to generate random permeability fields for
 foam flow in porous media [6] and, in cardiac mechanics, to perturb the fibre
 orientation of left-ventricle models [7], a vector-valued application with an
-isotropic perturbation. Those scripts, and the first parallel versions (C with
-OpenMP/MPI, and CUDA), are kept in [`legacy/`](legacy/README.md). On the SPE10
+isotropic perturbation. Those scripts are kept in [`legacy/`](legacy/README.md),
+and the first parallel versions (C with OpenMP/MPI, and CUDA) are in
+https://github.com/beriloosantos/parallel_programming. On the SPE10
 case of [6], klfield reproduces the earlier eigenvalues to round-off
 (`kf.from_legacy` gives the same covariance).
 
@@ -98,7 +99,7 @@ Foundational works
 
 1. K. Karhunen. Über lineare Methoden in der Wahrscheinlichkeitsrechnung. *Annales
    Academiae Scientiarum Fennicae, Series A. I. Mathematica-Physica* 37:1-79, 1947.
-2. M. Loève. *Elementary probability theory.*, Springer, 1977.
+2. M. Loève. *Elementary Probability Theory*. Springer, 1977.
 3. R. G. Ghanem, P. D. Spanos. *Stochastic Finite Elements: A Spectral Approach*.
    Springer, 1991 (revised edition: Dover, 2003).
    https://doi.org/10.1007/978-1-4612-3094-6
@@ -136,10 +137,10 @@ Scripts and instructions: [`benchmarks/`](benchmarks/) and
 
 ## Project history
 
-klfield replaces earlier research scripts (Python, C with OpenMP/MPI, and CUDA)
-used for permeability fields in porous media and fibre uncertainty in cardiac
-models. Copies are kept in [`legacy/`](legacy/README.md); the course project that
-started the parallel versions is at
+klfield replaces earlier research scripts used for permeability fields in porous
+media and fibre uncertainty in cardiac models. The Python scripts are kept in
+[`legacy/`](legacy/README.md); the first parallel versions (C with OpenMP/MPI, and
+CUDA), from a course project, are at
 https://github.com/beriloosantos/parallel_programming.
 
 ## Contributing and support

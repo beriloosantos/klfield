@@ -33,3 +33,8 @@ docs/references/
 MACI_2027/
 plan.txt
 PLAN.md
+
+# kept locally, removed from the public repository
+paper/
+presentation/
+legacy/cad_parallel/
