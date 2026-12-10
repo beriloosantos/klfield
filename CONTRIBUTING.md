@@ -34,9 +34,17 @@ GPU tests run only when CuPy finds a CUDA device; they are skipped otherwise.
 
 ## Releases
 
-Versions follow semantic versioning. A release is a tag `vX.Y.Z` on `main` with
-the matching entry in `CHANGELOG.md` and the version in `pyproject.toml` and
-`src/klfields/__init__.py`.
+Versions follow semantic versioning. To release `X.Y.Z`:
+
+1. Move the *Unreleased* entries of `CHANGELOG.md` under `## [X.Y.Z] - date`.
+2. Set the version in `pyproject.toml`, `src/klfields/__init__.py` and `CITATION.cff`
+   (also `date-released`), commit and push to `main`.
+3. Tag and push: `git tag -a vX.Y.Z -m "klfields X.Y.Z" && git push origin vX.Y.Z`.
+4. Publish a GitHub release from the tag, with the CHANGELOG entry as description.
+
+Publishing the release archives it on Zenodo (new version DOI) and runs
+`.github/workflows/release.yml`, which builds the sdist and Linux wheels, tests them,
+and uploads to TestPyPI and then PyPI.
 
 ## Code of conduct
 

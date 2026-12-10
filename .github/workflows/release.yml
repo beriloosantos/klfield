@@ -1,0 +1,96 @@
+name: release
+
+# Builds the sdist and Linux wheels, tests every wheel, then uploads to TestPyPI and PyPI
+# with trusted publishing (no tokens). Runs when a GitHub release is published, or by hand
+# (Actions -> release -> Run workflow) to upload the version currently in pyproject.toml.
+#
+# One-time setup:
+#   PyPI and TestPyPI -> Account -> Publishing -> pending publisher:
+#     project klfields, owner beriloosantos, repository klfields, workflow release.yml,
+#     environment pypi (PyPI) / testpypi (TestPyPI)
+#   GitHub -> Settings -> Environments: create "testpypi" and "pypi"
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Where to upload"
+        type: choice
+        options: [testpypi, testpypi-and-pypi]
+        default: testpypi
+
+jobs:
+  sdist:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build sdist
+        run: |
+          python -m pip install --upgrade pip build twine
+          python -m build --sdist
+          twine check dist/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sdist
+          path: dist/*.tar.gz
+
+  wheels:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build and test wheels (manylinux x86_64, CPython 3.10-3.14)
+        env:
+          CIBW_BUILD: "cp310-* cp311-* cp312-* cp313-* cp314-*"
+          CIBW_SKIP: "*-musllinux_*"
+          CIBW_ARCHS_LINUX: x86_64
+          CIBW_TEST_REQUIRES: "pytest meshio"
+          CIBW_TEST_COMMAND: "pytest -q {project}/tests"
+        run: |
+          python -m pip install --upgrade pip cibuildwheel
+          python -m cibuildwheel --output-dir wheelhouse
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheels
+          path: wheelhouse/*.whl
+
+  testpypi:
+    needs: [sdist, wheels]
+    runs-on: ubuntu-latest
+    environment:
+      name: testpypi
+      url: https://test.pypi.org/p/klfields
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: https://test.pypi.org/legacy/
+          skip-existing: true
+
+  pypi:
+    needs: testpypi
+    if: github.event_name == 'release' || inputs.target == 'testpypi-and-pypi'
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/klfields
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - uses: pypa/gh-action-pypi-publish@release/v1
