@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use klfield, please cite it using the metadata below."
+type: software
+title: "klfield: scalable Karhunen-Loève expansion of random fields on finite element meshes"
+abstract: >-
+  klfield computes the Karhunen-Loève expansion of scalar and vector random fields
+  on 1D, 2D and 3D finite element meshes. It solves the P1 Galerkin eigenproblem with
+  a block Krylov method and matrix-free covariance products in C++/OpenMP and CUDA
+  (double or mixed precision), so memory grows linearly with the number of nodes.
+authors:
+  - family-names: "de Oliveira Santos"
+    given-names: "Berilo"
+    orcid: "https://orcid.org/0000-0002-3870-5474"
+    affiliation: "Federal University of Juiz de Fora"
+  - family-names: "Chapiro"
+    given-names: "Grigori"
+    orcid: "https://orcid.org/0000-0003-4568-834X"
+    affiliation: "Federal University of Juiz de Fora"
+  - family-names: "Weber dos Santos"
+    given-names: "Rodrigo"
+    orcid: "https://orcid.org/0000-0002-0633-1391"
+    affiliation: "Federal University of Juiz de Fora"
+  - family-names: "Rocha"
+    given-names: "Bernardo Martins"
+    orcid: "https://orcid.org/0000-0002-0508-8959"
+    affiliation: "Federal University of Juiz de Fora"
+version: "0.1.0"
+license: MIT
+repository-code: "https://github.com/beriloosantos/klfield"
+keywords:
+  - Karhunen-Loève expansion
+  - random fields
+  - uncertainty quantification
+  - finite element method
+  - eigenvalue problems
+  - GPU
+  - Python
