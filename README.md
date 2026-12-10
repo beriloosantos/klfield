@@ -98,8 +98,7 @@ Foundational works
 
 1. K. Karhunen. Über lineare Methoden in der Wahrscheinlichkeitsrechnung. *Annales
    Academiae Scientiarum Fennicae, Series A. I. Mathematica-Physica* 37:1-79, 1947.
-2. M. Loève. *Probability Theory II*, 4th ed. Springer, 1978.
-   https://doi.org/10.1007/978-1-4612-6257-2
+2. M. Loève. *Elementary probability theory.*, Springer, 1977.
 3. R. G. Ghanem, P. D. Spanos. *Stochastic Finite Elements: A Spectral Approach*.
    Springer, 1991 (revised edition: Dover, 2003).
    https://doi.org/10.1007/978-1-4612-3094-6
