@@ -52,10 +52,75 @@ passed directly: `kf.solve(points, cov, k, mass=M)`.
 
 ## Formulation
 
-The P1 Galerkin discretisation of the Fredholm problem
-`∫ C(x,y) φ(y) dy = λ φ(x)` gives `M Q M c = λ M c`, where `Q_ij = C(x_i, x_j)`
-and `M` is the mass matrix. klfield keeps `M` sparse, computes only the leading
-eigenpairs, and can apply `Q` without storing it.
+A second-order random field $k(\mathbf{x},\theta)$ with mean $\bar{K}(\mathbf{x})$ and
+covariance $C(\mathbf{x},\mathbf{y})$ is written in its Karhunen-Loève expansion
+[1, 2, 3], truncated after $n_{KL}$ terms:
+
+$$k(\mathbf{x},\theta) \approx \bar{K}(\mathbf{x}) + \sum_{i=1}^{n_{KL}} \eta_i(\theta)\sqrt{\lambda_i}\,\phi_i(\mathbf{x}),$$
+
+where $\eta_i$ are uncorrelated random variables with zero mean and unit variance
+(standard normal for Gaussian fields) and $(\lambda_i,\phi_i)$ are the eigenpairs of
+the Fredholm integral equation of the second kind
+
+$$\int_D C(\mathbf{x},\mathbf{y})\,\phi_i(\mathbf{y})\,d\mathbf{y} = \lambda_i\,\phi_i(\mathbf{x}).$$
+
+The truncated expansion is optimal in the mean-square sense for a fixed number of
+terms, which is why the same eigenproblem appears as the proper orthogonal
+decomposition, kernel principal component analysis, or low-rank approximations of
+Gaussian processes. In uncertainty quantification it turns a random field into a
+few random variables for Monte Carlo or polynomial chaos [3, 4].
+
+klfield discretizes the eigenproblem with P1 (linear) finite elements, with the
+kernel interpolated in the same basis. The Galerkin method gives the generalized
+eigenproblem
+
+$$\mathbf{M}\mathbf{Q}\mathbf{M}\,\boldsymbol{\phi}_i = \lambda_i\,\mathbf{M}\boldsymbol{\phi}_i, \qquad
+M_{ij} = \int_D v_i v_j\,d\mathbf{x}, \qquad Q_{ij} = C(\mathbf{x}_i,\mathbf{x}_j),$$
+
+for the nodal values $\boldsymbol{\phi}_i$ of each eigenfunction, where $v_j$ are the
+basis functions [3, 5]. The mass matrix $\mathbf{M}$ is sparse, but $\mathbf{Q}$ is
+dense, with $n^2$ entries for $n$ nodes. klfield keeps $\mathbf{M}$ sparse,
+computes only the leading eigenpairs with a block Krylov method, and can apply
+$\mathbf{Q}$ without storing it (memory $O(n)$), on CPUs (C++/OpenMP) or GPUs (CUDA).
+
+This formulation, with the covariance matrix stored and the full spectrum
+computed, was used in our earlier work to generate random permeability fields for
+foam flow in porous media [6] and, in cardiac mechanics, to perturb the fibre
+orientation of left-ventricle models [7], a vector-valued application with an
+isotropic perturbation. Those scripts, and the first parallel versions (C with
+OpenMP/MPI, and CUDA), are kept in [`legacy/`](legacy/README.md). On the SPE10
+case of [6], klfield reproduces the earlier eigenvalues to round-off
+(`kf.from_legacy` gives the same covariance).
+
+### References
+
+Foundational works
+
+1. K. Karhunen. Über lineare Methoden in der Wahrscheinlichkeitsrechnung. *Annales
+   Academiae Scientiarum Fennicae, Series A. I. Mathematica-Physica* 37:1-79, 1947.
+2. M. Loève. *Probability Theory II*, 4th ed. Springer, 1978.
+   https://doi.org/10.1007/978-1-4612-6257-2
+3. R. G. Ghanem, P. D. Spanos. *Stochastic Finite Elements: A Spectral Approach*.
+   Springer, 1991 (revised edition: Dover, 2003).
+   https://doi.org/10.1007/978-1-4612-3094-6
+4. O. P. Le Maître, O. M. Knio. *Spectral Methods for Uncertainty Quantification*.
+   Springer, 2010.
+5. C. Schwab, R. A. Todor. Karhunen-Loève approximation of random fields by
+   generalized fast multipole methods. *Journal of Computational Physics*
+   217(1):100-122, 2006. https://doi.org/10.1016/j.jcp.2006.01.048
+
+Previous work of the authors
+
+6. B. de Oliveira Santos, R. Weber dos Santos, I. Igreja, G. Chapiro, B. M. Rocha.
+   Impacts of permeability heterogeneities on foam flow in porous media:
+   uncertainty quantification and sensitivity analysis. *Gas Science and
+   Engineering* 142:205710, 2025. https://doi.org/10.1016/j.jgsce.2025.205710
+7. B. de Oliveira Santos, R. M. Guedes, L. P. da Silva Barra, R. F. Marcomini,
+   R. Weber dos Santos, B. M. Rocha. Forward uncertainty quantification and
+   sensitivity analysis of the Holzapfel-Ogden model for the left ventricular
+   passive mechanics. In *Computational Science - ICCS 2022*, Lecture Notes in
+   Computer Science, Springer, pp. 749-761, 2022.
+   https://doi.org/10.1007/978-3-031-08760-8_61
 
 ## Benchmarks
 
