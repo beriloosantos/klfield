@@ -5,6 +5,7 @@ Karhunen-Loève (KL) expansion of scalar and vector Gaussian random fields on
 backend, and matrix-free solvers whose memory grows linearly with mesh size.
 
 [![tests](https://github.com/beriloosantos/klfields/actions/workflows/tests.yml/badge.svg)](https://github.com/beriloosantos/klfields/actions/workflows/tests.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25071678.svg)](https://doi.org/10.5281/zenodo.25071678)
 
 > Status: alpha (0.1.0). The API may still change; see [CHANGELOG.md](CHANGELOG.md).
 
@@ -150,6 +151,18 @@ media and fibre uncertainty in cardiac models. The Python scripts are kept in
 [`legacy/`](legacy/README.md); the first parallel versions (C with OpenMP/MPI, and
 CUDA), from a course project, are at
 https://github.com/beriloosantos/parallel_programming.
+
+## Citing
+
+If you use klfields, please cite the archived software:
+
+> B. de Oliveira Santos, G. Chapiro, R. Weber dos Santos, B. M. Rocha. klfields:
+> scalable Karhunen-Loève expansion of random fields on finite element meshes.
+> Zenodo. https://doi.org/10.5281/zenodo.25071678
+
+This DOI always points to the latest version; each release also has its own DOI
+on the Zenodo page. GitHub's "Cite this repository" button gives the same
+reference in BibTeX and APA (from [CITATION.cff](CITATION.cff)).
 
 ## Contributing and support
 

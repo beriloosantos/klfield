@@ -8,7 +8,7 @@ All notable changes to klfields are listed here. The format follows
 
 ## [0.1.0] - 2026-12-10
 
-First public release.
+First public release, archived on Zenodo: https://doi.org/10.5281/zenodo.25072737
 
 ### Added
 - `kf.solve`: P1 Galerkin KL eigenproblem on 1D/2D/3D simplex meshes, with
