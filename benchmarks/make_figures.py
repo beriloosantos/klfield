@@ -23,20 +23,20 @@ import numpy as np  # noqa: E402
 
 # colour follows the entity (fixed slot), marker/line style as secondary encoding for print and CVD
 STYLE = {
-    ("klfield", "dense"): dict(color="#2a78d6", marker="o", ls="-", label="klfield, stored Q"),
-    ("klfield", "matrix_free"): dict(color="#1baf7a", marker="s", ls="-", label="klfield, matrix-free"),
-    ("klfield", "lanczos_mf"): dict(color="#eda100", marker="v", ls=":", label="klfield, matrix-free (ARPACK)"),
-    ("klfield", "gpu_mixed"): dict(color="#6250d6", marker="D", ls="-", label="klfield, GPU mixed"),
-    ("klfield", "gpu_double"): dict(color="#e87ba4", marker="d", ls="-", label="klfield, GPU FP64"),
+    ("klfields", "dense"): dict(color="#2a78d6", marker="o", ls="-", label="klfields, stored Q"),
+    ("klfields", "matrix_free"): dict(color="#1baf7a", marker="s", ls="-", label="klfields, matrix-free"),
+    ("klfields", "lanczos_mf"): dict(color="#eda100", marker="v", ls=":", label="klfields, matrix-free (ARPACK)"),
+    ("klfields", "gpu_mixed"): dict(color="#6250d6", marker="D", ls="-", label="klfields, GPU mixed"),
+    ("klfields", "gpu_double"): dict(color="#e87ba4", marker="d", ls="-", label="klfields, GPU FP64"),
     ("openturns", "spectra"): dict(color="#eb6834", marker="^", ls="--", label="OpenTURNS, SPECTRA"),
     ("openturns", "lapack"): dict(color="#e34948", marker="x", ls="--", label="OpenTURNS, LAPACK (default)"),
     ("uqpy", "discrete"): dict(color="#008300", marker="P", ls="-.", label="UQpy"),
 }
 SCALING = {
-    "cpu_mf": STYLE[("klfield", "matrix_free")] | dict(label="CPU, matrix-free"),
-    "cpu_dense": STYLE[("klfield", "dense")] | dict(label="CPU, stored Q"),
-    "gpu_double": STYLE[("klfield", "gpu_double")] | dict(label="GPU FP64"),
-    "gpu_mixed": STYLE[("klfield", "gpu_mixed")] | dict(label="GPU mixed"),
+    "cpu_mf": STYLE[("klfields", "matrix_free")] | dict(label="CPU, matrix-free"),
+    "cpu_dense": STYLE[("klfields", "dense")] | dict(label="CPU, stored Q"),
+    "gpu_double": STYLE[("klfields", "gpu_double")] | dict(label="GPU FP64"),
+    "gpu_mixed": STYLE[("klfields", "gpu_mixed")] | dict(label="GPU mixed"),
 }
 INK, MUTED, GRID = "#1f1f1e", "#5f5e58", "#e4e3de"
 
@@ -75,8 +75,8 @@ def fig_packages(path, out):
             if rr:
                 _plot(ax, [r["nodes"] for r in rr], [max(float(r[key]), 1e-16) for r in rr], st)
         _style_axes(ax, "nodes", label)
-    for ax in axs[1]:  # klfield (all modes) and OpenTURNS overlap: say so on the plot
-        ax.annotate("klfield (all modes) and OpenTURNS\n(identical to round-off)", xy=(0.03, 0.06),
+    for ax in axs[1]:  # klfields (all modes) and OpenTURNS overlap: say so on the plot
+        ax.annotate("klfields (all modes) and OpenTURNS\n(identical to round-off)", xy=(0.03, 0.06),
                     xycoords="axes fraction", fontsize=7.5, color=MUTED)
         ax.annotate("UQpy", xy=(0.62, 0.93), xycoords="axes fraction", fontsize=7.5, color=MUTED)
     for ax, tag in zip(axs.ravel(), "abcd"):

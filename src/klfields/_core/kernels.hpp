@@ -16,7 +16,7 @@
 #define KLF_HD inline
 #endif
 
-namespace klfield {
+namespace klfields {
 
 enum KernelKind : int {
     SQUARED_EXPONENTIAL = 0,  // exp(-r^2 / 2)                       (default)
@@ -65,4 +65,4 @@ KLF_HD double correlation_from_r2(int kind, double r2, const KernelParams& kp) {
     }
 }
 
-}  // namespace klfield
+}  // namespace klfields

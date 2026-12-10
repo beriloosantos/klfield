@@ -1,4 +1,4 @@
-"""SPE10 log-permeability KL: legacy algorithm vs klfield (error and speedup).
+"""SPE10 log-permeability KL: legacy algorithm vs klfields (error and speedup).
 
 Setup follows legacy/porous_media_pce/calc_kl_perm.py: domain 3.67 x 1.0,
 SPE10 layer (60 x 220 cells), legacy defaults n_kl=8, l_kl=0.5, sigma_kl=0.5,
@@ -12,9 +12,9 @@ from the algorithm only:
 
   legacy   : verbatim compute_KL.py of https://github.com/beriloosantos/parallel_programming: Python-loop covariance,
              dense T = M^T Q M, scipy eigs (Arnoldi, non-symmetric)
-  legacy+C : the same dense T + eigs, but the covariance built by klfield's C++
+  legacy+C : the same dense T + eigs, but the covariance built by klfields's C++
              kernel (separates language speedup from algorithmic speedup)
-  klfield  : kf.solve, block Krylov on M Q M with sparse M (dense Q, matrix-free,
+  klfields  : kf.solve, block Krylov on M Q M with sparse M (dense Q, matrix-free,
              or GPU mixed precision)
 
 Mesh resolutions are coarsenings of the SPE10 grid. The legacy code runs only
@@ -36,8 +36,8 @@ import scipy.sparse.linalg as spla
 from scipy import sparse
 from scipy.spatial import distance
 
-import klfield as kf
-from klfield import mesh as km
+import klfields as kf
+from klfields import mesh as km
 
 D2M2 = 9.869233e-13
 LX, LY = 3.67, 1.0
@@ -142,11 +142,11 @@ def main():
         xi = np.random.default_rng(0).normal(0.0, std_log, (args.samples, N_KL))
         r = dict(grid=f"{nx}x{ny}", nodes=n)
 
-        # klfield variants
-        variants = {"klfield": dict(method="block", matrix_free=False),
-                    "klfield_mf": dict(method="block", matrix_free=True)}
+        # klfields variants
+        variants = {"klfields": dict(method="block", matrix_free=False),
+                    "klfields_mf": dict(method="block", matrix_free=True)}
         if args.gpu and "cuda" in kf.available():
-            variants["klfield_gpu"] = dict(method="block", matrix_free=True, backend="cuda", precision="mixed")
+            variants["klfields_gpu"] = dict(method="block", matrix_free=True, backend="cuda", precision="mixed")
         res = {}
         for name, kw in variants.items():
             kl, t = timed(lambda: kf.solve(m, cov, N_KL, **kw))
@@ -168,12 +168,12 @@ def main():
                 r[f"eig_err_{name}"] = float(np.max(np.abs(kl.eigenvalues - lam_l) / lam_l))
                 r[f"mode_err_{name}"] = mode_error(kl.modes, phi_l, M)
                 r[f"speedup_{name}"] = r["t_legacy"] / r[f"t_{name}"]
-        r["lambda"] = res["klfield"].eigenvalues.tolist()
-        r["variance_captured"] = float(res["klfield"].variance_fraction()[-1])
+        r["lambda"] = res["klfields"].eigenvalues.tolist()
+        r["variance_captured"] = float(res["klfields"].variance_fraction()[-1])
 
         # permeability samples in the legacy .prm format at the finest grid
         if (nx, ny) == (220, 60):
-            fields = res["klfield"].sample(xi=xi[:3], mean=mean)
+            fields = res["klfields"].sample(xi=xi[:3], mean=mean)
             for i, f in enumerate(fields):
                 g = f.reshape(nx + 1, ny + 1)
                 cellv = 0.25 * (g[:-1, :-1] + g[1:, :-1] + g[:-1, 1:] + g[1:, 1:])  # (nx, ny)
@@ -182,7 +182,7 @@ def main():
         print(json.dumps({k: (round(v, 4) if isinstance(v, float) and not k.startswith(("eig_", "mode_")) else v)
                           for k, v in r.items() if k != "lambda"}), flush=True)
 
-    # discretisation convergence: eigenvalues vs the finest klfield run
+    # discretisation convergence: eigenvalues vs the finest klfields run
     ref = np.array(rows[-1]["lambda"])
     for r in rows:
         r["disc_err_vs_finest"] = float(np.max(np.abs(np.array(r["lambda"]) - ref) / ref))

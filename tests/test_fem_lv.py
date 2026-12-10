@@ -3,10 +3,10 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from klfield import fem
-from klfield import mesh as km
-from klfield.applications import lv
-from klfield.applications.fibers import helix_angle
+from klfields import fem
+from klfields import mesh as km
+from klfields.applications import lv
+from klfields.applications.fibers import helix_angle
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 
@@ -99,7 +99,7 @@ def test_legacy_lv_mesh_roundtrip():
 
 def test_frame_axes_meaning_on_lv():
     """About s (transmural) -> helix angle changes by exactly the angle; about n -> helix unchanged."""
-    from klfield.applications.fibers import perturb_frame
+    from klfields.applications.fibers import perturb_frame
 
     m = lv.lv_ellipsoid(n_long=10, n_circ=20, n_trans=3)
     fb = lv.rule_based_fibers(m)

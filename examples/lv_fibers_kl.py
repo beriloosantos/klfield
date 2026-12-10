@@ -16,10 +16,10 @@ import os
 
 import numpy as np
 
-import klfield as kf
-from klfield import mesh as km
-from klfield.applications import lv
-from klfield.applications.fibers import helix_angle, mean_dispersion_index, perturb_frame, sample_frame_angles
+import klfields as kf
+from klfields import mesh as km
+from klfields.applications import lv
+from klfields.applications.fibers import helix_angle, mean_dispersion_index, perturb_frame, sample_frame_angles
 
 p = argparse.ArgumentParser()
 p.add_argument("--generated", action="store_true", help="use the built-in ellipsoid mesh")
@@ -77,7 +77,7 @@ for study, angles in studies.items():
                                **{f"angle_{study}_{ax}": a[i] for ax, a in angles.items()}})
     print(f"{study:>9} | {np.mean(dh):20.2f} | {np.mean(md):9.4f} | {mdi0.mean() - np.mean(md):15.4f}")
 
-from klfield.io import write_vtu  # noqa: E402
+from klfields.io import write_vtu  # noqa: E402
 
 path = os.path.join(args.out, "lv_generated.vtu" if args.generated else "lv_legacy.vtu")
 write_vtu(path, mesh, point_data)

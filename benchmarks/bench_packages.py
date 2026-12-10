@@ -1,7 +1,7 @@
 """Cross-package KL comparison: eigenvalues and eigenfunctions only.
 
 Packages (released versions installed in .venv):
-  klfield    this package, block Krylov eigensolver: stored Q ("dense"), matrix-free
+  klfields    this package, block Krylov eigensolver: stored Q ("dense"), matrix-free
              ("matrix_free"), matrix-free ARPACK Lanczos ("lanczos_mf", ablation), and the
              GPU backend in mixed ("gpu_mixed") and double ("gpu_double") precision
   openturns  KarhunenLoeveP1Algorithm (P1 Galerkin on the mesh), with the default solver
@@ -106,9 +106,9 @@ def eigenfunction_errors(phi, ref_lam, ref_modes, M, rel_cluster=1e-3):
 
 
 # ----------------------------------------------------------------- runners
-def run_klfield(nx, ny, variant):
-    import klfield as kf
-    from klfield import mesh as km
+def run_klfields(nx, ny, variant):
+    import klfields as kf
+    from klfields import mesh as km
 
     m = km.rectangle(LX, LY, nx, ny)
     cov = kf.SquaredExponential(sigma=1.0, length_scale=ELL)
@@ -127,7 +127,7 @@ def run_klfield(nx, ny, variant):
 def run_openturns(nx, ny, variant):
     import openturns as ot
 
-    from klfield import mesh as km
+    from klfields import mesh as km
 
     ot.ResourceMap.SetAsString("KarhunenLoeveP1Algorithm-EigenvaluesSolver", variant.upper())
     m = km.rectangle(LX, LY, nx, ny)
@@ -207,7 +207,7 @@ def run_uqpy(nx, ny, _variant):
     return lam_full[order], modes[:, order], elapsed
 
 
-RUNNERS = {"klfield": run_klfield, "openturns": run_openturns, "uqpy": run_uqpy}
+RUNNERS = {"klfields": run_klfields, "openturns": run_openturns, "uqpy": run_uqpy}
 
 
 def _rss_mb():
@@ -218,7 +218,7 @@ def child(pkg, variant, nx, ny, out):
     # import everything the runner needs first, so the memory delta is the solve only
     import scipy.sparse.linalg  # noqa: F401
 
-    import klfield  # noqa: F401
+    import klfields  # noqa: F401
     if pkg == "openturns":
         import openturns  # noqa: F401
     if variant.startswith("gpu"):
@@ -249,13 +249,13 @@ def child(pkg, variant, nx, ny, out):
 
 def mem_estimate(pkg, variant, n):
     """Rough peak bytes of one run (used to skip runs that cannot fit in RAM)."""
-    if pkg == "klfield" and variant != "dense":
+    if pkg == "klfields" and variant != "dense":
         return 3e3 * n * 8 + 5e8  # basis + points; GPU host side ~ CUDA context
     if pkg == "uqpy":
         return 3 * 8.0 * n * n  # 4D correlation array plus copies
     if pkg == "openturns" and variant == "lapack":
         return 4 * 8.0 * n * n
-    return 1.25 * 8.0 * n * n  # one dense n x n matrix (klfield dense, OpenTURNS SPECTRA)
+    return 1.25 * 8.0 * n * n  # one dense n x n matrix (klfields dense, OpenTURNS SPECTRA)
 
 
 def mem_available():
@@ -278,15 +278,15 @@ def machine_info():
     except (OSError, StopIteration):
         pass
     try:
-        from klfield.gpu import device_info
+        from klfields.gpu import device_info
 
         info["gpu"] = device_info() or None
     except Exception:
         pass
-    import klfield
+    import klfields
     import scipy
 
-    info.update(numpy=np.__version__, scipy=scipy.__version__, klfield=klfield.__version__)
+    info.update(numpy=np.__version__, scipy=scipy.__version__, klfields=klfields.__version__)
     try:
         import openturns
 
@@ -300,7 +300,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--grids", default="laptop", help="'laptop', 'server', or a list like 110x30,220x60")
     ap.add_argument("--configs", default=None,
-                    help="comma list of pkg:variant to run (default: all), e.g. klfield:matrix_free,openturns:spectra")
+                    help="comma list of pkg:variant to run (default: all), e.g. klfields:matrix_free,openturns:spectra")
     ap.add_argument("--max-nodes", type=int, default=10**9)
     ap.add_argument("--max-lapack", type=int, default=3500, help="node limit for OpenTURNS default (LAPACK)")
     ap.add_argument("--max-uqpy", type=int, default=6100, help="node limit for UQpy (4D correlation array)")
@@ -314,12 +314,12 @@ def main():
         return child(pkg, variant, int(nx), int(ny), out)
 
     sys.path.insert(0, os.path.join(HERE, "..", "src"))
-    from klfield import mesh as km
+    from klfields import mesh as km
 
     os.makedirs(args.out, exist_ok=True)
-    configs = [("klfield", "dense"), ("klfield", "matrix_free"), ("klfield", "lanczos_mf")]
+    configs = [("klfields", "dense"), ("klfields", "matrix_free"), ("klfields", "lanczos_mf")]
     if args.gpu:
-        configs += [("klfield", "gpu_mixed"), ("klfield", "gpu_double")]
+        configs += [("klfields", "gpu_mixed"), ("klfields", "gpu_double")]
     configs += [("openturns", "lapack"), ("openturns", "spectra"), ("uqpy", "discrete")]
     if args.configs:
         wanted = [tuple(c.split(":")) for c in args.configs.split(",")]
@@ -327,7 +327,7 @@ def main():
     grids = GRIDS[args.grids] if args.grids in GRIDS else [tuple(map(int, g.split("x"))) for g in args.grids.split(",")]
     # per-configuration node limits (protect the laptop; OpenTURNS/LAPACK timed out at 6,068 nodes)
     limits = {("openturns", "lapack"): args.max_lapack, ("uqpy", "discrete"): args.max_uqpy,
-              ("klfield", "lanczos_mf"): 31000}  # ARPACK ablation only up to ~3e4 nodes
+              ("klfields", "lanczos_mf"): 31000}  # ARPACK ablation only up to ~3e4 nodes
 
     rows = []
     machine = machine_info()
@@ -372,12 +372,12 @@ def main():
             rows.append(row)
             show = {k: (f"{v:.3g}" if isinstance(v, float) else v) for k, v in row.items() if k not in ("eig_err", "fun_err")}
             print(json.dumps(show), flush=True)
-        # pairwise: klfield vs OpenTURNS (both P1 Galerkin -> should agree to round-off)
+        # pairwise: klfields vs OpenTURNS (both P1 Galerkin -> should agree to round-off)
         if ("openturns", "spectra") in saved:
             lo, mo = saved[("openturns", "spectra")]
             for r in rows:
                 key = (r["package"], r["variant"])
-                if r["grid"] == f"{nx}x{ny}" and r["package"] == "klfield" and key in saved:
+                if r["grid"] == f"{nx}x{ny}" and r["package"] == "klfields" and key in saved:
                     lk, mk = saved[key]
                     r["vs_openturns_eig"] = float(np.max(np.abs(lk - lo) / lo))
                     r["vs_openturns_fun"] = float(max(eigenfunction_errors(mk, lo, mo, M)))

@@ -87,10 +87,10 @@ On a shared node, pin the job (e.g. `taskset -c 0-31` or a SLURM allocation with
 | stage | script | sizes | output |
 |---|---|---|---|
 | tests | `pytest` | | `tests.log` |
-| packages | `bench_packages.py --grids server` | SPE10 domain, 896 ... 212k nodes | eigenvalue/eigenfunction error vs exact separable reference, time, peak RAM; klfield (stored Q, matrix-free, ARPACK ablation, GPU FP64/mixed), OpenTURNS (LAPACK, SPECTRA), UQpy |
+| packages | `bench_packages.py --grids server` | SPE10 domain, 896 ... 212k nodes | eigenvalue/eigenfunction error vs exact separable reference, time, peak RAM; klfields (stored Q, matrix-free, ARPACK ablation, GPU FP64/mixed), OpenTURNS (LAPACK, SPECTRA), UQpy |
 | scaling | `bench_scaling.py --preset server` | 1e4, 3e4, 1e5, 3e5, 1e6 nodes | 3D unit cube (exact reference) and LV wall; CPU matrix-free / stored Q, GPU FP64 / mixed |
 | threads | `bench_scaling.py --threads ...` | 1e5 nodes | OpenMP strong scaling 1, 2, 4, ... cores |
-| spe10 | `bench_spe10.py` | SPE10 grids up to 13k | legacy algorithm vs klfield |
+| spe10 | `bench_spe10.py` | SPE10 grids up to 13k | legacy algorithm vs klfields |
 | figures | `make_figures.py` | | `fig_packages.pdf`, `fig_scaling.pdf` |
 
 Rough cost on a 64-core node with one A100 (estimates; matrix-free time grows as n^2):

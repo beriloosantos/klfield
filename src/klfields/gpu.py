@@ -1,6 +1,6 @@
 """GPU backend: CuPy + NVRTC runtime compilation of ``_core/kernels.hpp``.
 
-No CUDA toolkit is needed at install time (``pip install klfield[cuda]``). The
+No CUDA toolkit is needed at install time (``pip install klfields[cuda]``). The
 kernel source is the same header the C++/OpenMP backend uses, so CPU and GPU
 evaluate identical formulas.
 
@@ -43,18 +43,18 @@ _SOURCE = _HEADER + r"""
 #define MAXD 4
 
 template <typename R>
-__device__ __forceinline__ R corr(int kind, R r2, const klfield::KernelParams& kp) {
-    return (R)klfield::correlation_from_r2(kind, (double)r2, kp);
+__device__ __forceinline__ R corr(int kind, R r2, const klfields::KernelParams& kp) {
+    return (R)klfields::correlation_from_r2(kind, (double)r2, kp);
 }
 // FP32 fast paths for the closed-form kernels (mixed precision)
 template <>
-__device__ __forceinline__ float corr<float>(int kind, float r2, const klfield::KernelParams& kp) {
+__device__ __forceinline__ float corr<float>(int kind, float r2, const klfields::KernelParams& kp) {
     switch (kind) {
         case 0: return expf(-0.5f * r2);
         case 1: return expf(-sqrtf(r2));
         case 2: { float a = 1.7320508f * sqrtf(r2); return (1.f + a) * expf(-a); }
         case 3: { float r = sqrtf(r2), a = 2.2360680f * r; return (1.f + a + 5.f * r2 / 3.f) * expf(-a); }
-        default: return (float)klfield::correlation_from_r2(kind, (double)r2, kp);
+        default: return (float)klfields::correlation_from_r2(kind, (double)r2, kp);
     }
 }
 
@@ -68,7 +68,7 @@ __device__ void matmat_impl(const double* __restrict__ pts, int n, int d, int ki
     // shared tiles: point coordinates and the matching rows of X (as R)
     __shared__ R tile[TILE * MAXD];
     __shared__ R xs[TILE * MC];
-    klfield::KernelParams kp{param, table, ntab, inv_dr};
+    klfields::KernelParams kp{param, table, ntab, inv_dr};
     const int i = blockIdx.x * blockDim.x + threadIdx.x;
     const int col0 = blockIdx.y * MC;
     const int mc = min(MC, m - col0);
@@ -124,13 +124,13 @@ KLF_MATMAT(matmat_f32_32, float, 32)
 // Dense block of the covariance: rows [r0, r0 + nr), all columns, row-major.
 extern "C" __global__ void dense_rows(const double* pts, int n, int d, int kind, double sigma2, double param,
                                       const double* table, int ntab, double inv_dr, int r0, int nr, double* out) {
-    klfield::KernelParams kp{param, table, ntab, inv_dr};
+    klfields::KernelParams kp{param, table, ntab, inv_dr};
     const long long idx = (long long)blockIdx.x * blockDim.x + threadIdx.x;
     if (idx >= (long long)nr * n) return;
     const int i = r0 + (int)(idx / n), j = (int)(idx % n);
     double r2 = 0.0;
     for (int k = 0; k < d; ++k) { double t = pts[i * d + k] - pts[j * d + k]; r2 += t * t; }
-    out[idx] = sigma2 * klfield::correlation_from_r2(kind, r2, kp);
+    out[idx] = sigma2 * klfields::correlation_from_r2(kind, r2, kp);
 }
 """
 

@@ -8,9 +8,9 @@ import time
 
 import numpy as np
 
-import klfield as kf
-from klfield import mesh as km
-from klfield.backends import CovarianceOperator
+import klfields as kf
+from klfields import mesh as km
+from klfields.backends import CovarianceOperator
 
 
 def timeit(fn, repeat=3):

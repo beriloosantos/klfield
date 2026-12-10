@@ -1,4 +1,4 @@
-"""Demo 01: first KL expansion with klfield (1D)."""
+"""Demo 01: first KL expansion with klfields (1D)."""
 
 # %% [markdown]
 # # 01 · Quick start: a KL expansion in 1D
@@ -12,7 +12,7 @@
 # $\int_D C(\mathbf{x}, \mathbf{y})\, \phi_i(\mathbf{y})\, d\mathbf{y} = \lambda_i \phi_i(\mathbf{x})$.
 # Keeping only the first $n_{KL}$ terms gives the best $n_{KL}$-term approximation in the mean-square sense.
 #
-# `klfield` solves this eigenproblem with P1 finite elements on any 1D/2D/3D simplex mesh.
+# `klfields` solves this eigenproblem with P1 finite elements on any 1D/2D/3D simplex mesh.
 # In this notebook you will:
 #
 # 1. build a mesh and pick a covariance;
@@ -24,10 +24,10 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
-import klfield as kf
-from klfield import mesh
+import klfields as kf
+from klfields import mesh
 
-print("klfield backends available:", kf.available())
+print("klfields backends available:", kf.available())
 
 # %% [markdown]
 # ## 1. Mesh and covariance

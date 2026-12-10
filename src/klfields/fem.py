@@ -7,9 +7,9 @@ hard to install and has no native Windows support:
 * gradients of P1 fields (per cell and averaged to the nodes),
 * boundary facet extraction and marking,
 * Laplace/Poisson problems with Dirichlet conditions (used by the rule-based
-  fibre generator in :mod:`klfield.applications.lv`).
+  fibre generator in :mod:`klfields.applications.lv`).
 
-All routines work on :class:`klfield.mesh.Mesh` simplices whose topological
+All routines work on :class:`klfields.mesh.Mesh` simplices whose topological
 dimension equals the spatial dimension (intervals in 1D, triangles in 2D,
 tetrahedra in 3D).
 """

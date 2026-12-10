@@ -3,7 +3,7 @@
 # %% [markdown]
 # # 03 · Meshes, mass matrices and solvers
 #
-# `klfield` discretizes the KL eigenproblem with P1 (linear) finite elements. The Galerkin method turns
+# `klfields` discretizes the KL eigenproblem with P1 (linear) finite elements. The Galerkin method turns
 # $\int_D C(\mathbf{x},\mathbf{y})\phi(\mathbf{y})\,d\mathbf{y} = \lambda\phi(\mathbf{x})$ into the generalized eigenproblem
 #
 # $$ \mathbf{M}\mathbf{Q}\mathbf{M}\,\boldsymbol{\phi} = \lambda\,\mathbf{M}\boldsymbol{\phi}, \qquad Q_{ij} = C(\mathbf{x}_i, \mathbf{x}_j), $$
@@ -23,8 +23,8 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
-import klfield as kf
-from klfield import mesh
+import klfields as kf
+from klfields import mesh
 
 ROOT = next(p for p in (Path.cwd(), *Path.cwd().parents) if (p / "data" / "meshes").is_dir())
 
@@ -65,7 +65,7 @@ plt.show()
 # To look at it properly, write a VTU file and open it in ParaView:
 #
 # ```python
-# from klfield.io import write_vtu
+# from klfields.io import write_vtu
 # write_vtu("lv_sample.vtu", lv, {"sample": f, "phi1": kl_lv.modes[:, 0]})
 # ```
 
@@ -100,7 +100,7 @@ print("external M:", np.round(kl_x.eigenvalues[:4], 5))
 # | `"auto"` | picks one of the above | almost always |
 #
 # `matrix_free=True` never stores $\mathbf{Q}$: each product $\mathbf{Q}\mathbf{X}$ recomputes the covariance in tiles
-# (C++/OpenMP, or CUDA, see demo 04). Memory then grows like $O(n)$ instead of $O(n^2)$. By default `klfield` goes
+# (C++/OpenMP, or CUDA, see demo 04). Memory then grows like $O(n)$ instead of $O(n^2)$. By default `klfields` goes
 # matrix-free by itself when $\mathbf{Q}$ would exceed `memory_limit_gb` (2 GB).
 #
 # All methods give the same eigenvalues. Timings depend a lot on the machine and the mesh size; on small meshes

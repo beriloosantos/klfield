@@ -21,12 +21,12 @@ import time
 import matplotlib.pyplot as plt
 import numpy as np
 
-import klfield as kf
-from klfield import mesh
+import klfields as kf
+from klfields import mesh
 
 HAS_GPU = "cuda" in kf.available()
 if HAS_GPU:
-    from klfield import gpu
+    from klfields import gpu
 
     print(gpu.device_info())
 else:

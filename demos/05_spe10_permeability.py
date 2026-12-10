@@ -21,9 +21,9 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
-import klfield as kf
-from klfield import fem, mesh
-from klfield.applications.porous_media import DARCY_TO_M2, lognormal_permeability
+import klfields as kf
+from klfields import fem, mesh
+from klfields.applications.porous_media import DARCY_TO_M2, lognormal_permeability
 
 ROOT = next(p for p in (Path.cwd(), *Path.cwd().parents) if (p / "data" / "spe10").is_dir())
 LX, LY = 3.67, 1.0
@@ -138,7 +138,7 @@ plt.show()
 #
 # A simple model: $-\nabla\cdot(K\nabla p) = 0$ with $p = 1$ on the left, $p = 0$ on the right and no flow at top and
 # bottom. The quantity of interest is the flux through the outlet, i.e. the effective permeability of the layer.
-# `klfield.fem` has the P1 stiffness matrix and a Dirichlet solver, so no external FE code is needed.
+# `klfields.fem` has the P1 stiffness matrix and a Dirichlet solver, so no external FE code is needed.
 
 # %%
 inlet = np.nonzero(np.isclose(m.points[:, 0], 0.0))[0]

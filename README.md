@@ -1,17 +1,25 @@
-# klfield
+# klfields
 
 Karhunen-Loève (KL) expansion of scalar and vector Gaussian random fields on
 1D/2D/3D finite element meshes. Compiled C++/OpenMP backend, optional CUDA
 backend, and matrix-free solvers whose memory grows linearly with mesh size.
 
-[![tests](https://github.com/beriloosantos/klfield/actions/workflows/tests.yml/badge.svg)](https://github.com/beriloosantos/klfield/actions/workflows/tests.yml)
+[![tests](https://github.com/beriloosantos/klfields/actions/workflows/tests.yml/badge.svg)](https://github.com/beriloosantos/klfields/actions/workflows/tests.yml)
 
 > Status: alpha (0.1.0). The API may still change; see [CHANGELOG.md](CHANGELOG.md).
 
-## Install (from source)
+## Install
 
 ```bash
-git clone https://github.com/beriloosantos/klfield.git && cd klfield
+pip install klfields                       # CPU (C++/OpenMP)
+pip install "klfields[cuda]"               # + GPU backend (CuPy, no CUDA toolkit needed)
+pip install "klfields[io]"                 # + mesh files through meshio
+```
+
+### From source
+
+```bash
+git clone https://github.com/beriloosantos/klfields.git && cd klfields
 python -m venv .venv && . .venv/bin/activate
 pip install scikit-build-core pybind11 numpy scipy
 pip install -e . --no-build-isolation      # builds the C++/OpenMP backend
@@ -24,8 +32,8 @@ pytest
 
 ```python
 import numpy as np
-import klfield as kf
-from klfield import mesh
+import klfields as kf
+from klfields import mesh
 
 m = mesh.box(1.0, 0.5, 0.5, 20, 10, 10)                 # or mesh.read("lv.msh")
 cov = kf.Matern52(sigma=0.3, length_scale=(0.4, 0.2, 0.2))  # anisotropic
@@ -43,8 +51,8 @@ u = vkl.sample(10)                                      # (10, n_points, 3)
 
 Tutorials (scripts and Jupyter notebooks): see [`demos/`](demos/README.md).
 
-No FEniCS needed: `klfield.fem` has P1 stiffness/gradients/Laplace solves, and
-`klfield.applications.lv` builds LV meshes and rule-based fibres
+No FEniCS needed: `klfields.fem` has P1 stiffness/gradients/Laplace solves, and
+`klfields.applications.lv` builds LV meshes and rule-based fibres
 (`examples/lv_fibers_kl.py` runs the full fibre-uncertainty pipeline).
 
 Mass matrices from other FE codes (FEniCS/dolfinx, scikit-fem, ...) can be
@@ -70,7 +78,7 @@ decomposition, kernel principal component analysis, or low-rank approximations o
 Gaussian processes. In uncertainty quantification it turns a random field into a
 few random variables for Monte Carlo or polynomial chaos [3, 4].
 
-klfield discretizes the eigenproblem with P1 (linear) finite elements, with the
+klfields discretizes the eigenproblem with P1 (linear) finite elements, with the
 kernel interpolated in the same basis. The Galerkin method gives the generalized
 eigenproblem
 
@@ -79,7 +87,7 @@ M_{ij} = \int_D v_i v_j\,d\mathbf{x}, \qquad Q_{ij} = C(\mathbf{x}_i,\mathbf{x}_
 
 for the nodal values $\boldsymbol{\phi}_i$ of each eigenfunction, where $v_j$ are the
 basis functions [3, 5]. The mass matrix $\mathbf{M}$ is sparse, but $\mathbf{Q}$ is
-dense, with $n^2$ entries for $n$ nodes. klfield keeps $\mathbf{M}$ sparse,
+dense, with $n^2$ entries for $n$ nodes. klfields keeps $\mathbf{M}$ sparse,
 computes only the leading eigenpairs with a block Krylov method, and can apply
 $\mathbf{Q}$ without storing it (memory $O(n)$), on CPUs (C++/OpenMP) or GPUs (CUDA).
 
@@ -90,7 +98,7 @@ orientation of left-ventricle models [7], a vector-valued application with an
 isotropic perturbation. Those scripts are kept in [`legacy/`](legacy/README.md),
 and the first parallel versions (C with OpenMP/MPI, and CUDA) are in
 https://github.com/beriloosantos/parallel_programming. On the SPE10
-case of [6], klfield reproduces the earlier eigenvalues to round-off
+case of [6], klfields reproduces the earlier eigenvalues to round-off
 (`kf.from_legacy` gives the same covariance).
 
 ### References
@@ -137,7 +145,7 @@ Scripts and instructions: [`benchmarks/`](benchmarks/) and
 
 ## Project history
 
-klfield replaces earlier research scripts used for permeability fields in porous
+klfields replaces earlier research scripts used for permeability fields in porous
 media and fibre uncertainty in cardiac models. The Python scripts are kept in
 [`legacy/`](legacy/README.md); the first parallel versions (C with OpenMP/MPI, and
 CUDA), from a course project, are at
@@ -146,7 +154,7 @@ https://github.com/beriloosantos/parallel_programming.
 ## Contributing and support
 
 Bug reports, questions and feature requests: open an
-[issue](https://github.com/beriloosantos/klfield/issues). Pull requests are
+[issue](https://github.com/beriloosantos/klfields/issues). Pull requests are
 welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License

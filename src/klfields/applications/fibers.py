@@ -96,7 +96,7 @@ def perturb_frame(f, s, n=None, *, angles: dict):
 def sample_frame_angles(kl, axes=("n",), n_samples: int = 1, *, rng=None) -> dict:
     """Independent KL angle fields per axis.
 
-    * ``kl`` a single :class:`~klfield.KLExpansion` -> **isotropic**: same
+    * ``kl`` a single :class:`~klfields.KLExpansion` -> **isotropic**: same
       covariance for every axis, independent germs (one KL solve in total).
     * ``kl`` a dict ``{"n": kl_n, "s": kl_s, ...}`` -> **anisotropic**: each
       axis has its own variance/correlation length (one KL solve per axis).

@@ -4,7 +4,7 @@
 # # 02 · Covariance models
 #
 # The covariance decides what the random field looks like: how smooth it is, how far values stay correlated,
-# and whether it has a preferred direction. In `klfield` every covariance is an object with a standard deviation
+# and whether it has a preferred direction. In `klfields` every covariance is an object with a standard deviation
 # `sigma` and a `length_scale` (a number, or one value per direction).
 #
 # | class | correlation $\rho(r)$, $r = \lVert\mathbf{x}-\mathbf{y}\rVert/\ell$ | sample paths |
@@ -21,8 +21,8 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
-import klfield as kf
-from klfield import mesh
+import klfields as kf
+from klfields import mesh
 
 m = mesh.interval(0.0, 1.0, 500)
 x = m.points[:, 0]
@@ -96,7 +96,7 @@ plt.show()
 # %% [markdown]
 # ## Your own isotropic kernel: `Isotropic`
 #
-# Pass any correlation $\rho(r)$ with $\rho(0) = 1$. `klfield` tabulates it once and the C++/CUDA backends
+# Pass any correlation $\rho(r)$ with $\rho(0) = 1$. `klfields` tabulates it once and the C++/CUDA backends
 # interpolate the table, so a Python function costs nothing per matrix entry. A damped cosine gives a
 # "hole effect" (negative correlation at medium distance), which produces quasi-periodic fields.
 #

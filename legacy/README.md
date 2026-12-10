@@ -13,4 +13,4 @@ Known issues: the kernel is
 exponential with length 2l² (not squared exponential), the 3D LV cases use 2D
 distance, the mode sort/flip is wrong, and the fibre perturbation is additive.
 
-Reproduce the legacy kernel with `klfield.from_legacy(sigma_kl, l_kl)`.
+Reproduce the legacy kernel with `klfields.from_legacy(sigma_kl, l_kl)`.

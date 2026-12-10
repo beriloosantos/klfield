@@ -152,13 +152,13 @@ def solve(
     Parameters
     ----------
     domain
-        A :class:`~klfield.mesh.Mesh`, or nodal coordinates ``(n, dim)`` when
+        A :class:`~klfields.mesh.Mesh`, or nodal coordinates ``(n, dim)`` when
         ``mass`` is given explicitly (e.g. a mass matrix assembled in FEniCS).
     mass
         ``"consistent"`` (P1), ``"lumped"``, a sparse matrix, or 1D weights.
     method
         ``"eigh"`` (dense LAPACK), ``"block"`` (block Krylov, see
-        :mod:`klfield.eigensolvers`), ``"lanczos"`` (ARPACK), or ``"auto"``
+        :mod:`klfields.eigensolvers`), ``"lanczos"`` (ARPACK), or ``"auto"``
         (``"eigh"`` up to 1000 nodes, or when ``n_modes > n / 20`` and the dense
         matrices fit in ``memory_limit_gb``; ``"block"`` otherwise).
     matrix_free

@@ -15,10 +15,10 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
-import klfield as kf
-from klfield import mesh
-from klfield.applications import lv
-from klfield.applications.fibers import helix_angle, perturb_frame, sample_frame_angles
+import klfields as kf
+from klfields import mesh
+from klfields.applications import lv
+from klfields.applications.fibers import helix_angle, perturb_frame, sample_frame_angles
 
 ROOT = next(p for p in (Path.cwd(), *Path.cwd().parents) if (p / "data" / "meshes").is_dir())
 
@@ -49,7 +49,7 @@ plt.show()
 # %% [markdown]
 # ## 2. Left ventricle: reference fibres
 #
-# `klfield.applications.lv` reads or generates an LV mesh, tags the endocardium, epicardium and base, and builds
+# `klfields.applications.lv` reads or generates an LV mesh, tags the endocardium, epicardium and base, and builds
 # rule-based fibres (Bayer et al., 2012) with helix angle +60° at the endocardium and -60° at the epicardium.
 # This is the legacy LV mesh of the project (1786 nodes, metres).
 

@@ -3,7 +3,7 @@ requires = ["scikit-build-core>=0.10", "pybind11>=2.12"]
 build-backend = "scikit_build_core.build"
 
 [project]
-name = "klfield"
+name = "klfields"
 version = "0.1.0"
 description = "Karhunen-Loeve expansion of scalar and vector random fields on 1D/2D/3D finite element meshes, with C++/OpenMP and CUDA backends"
 readme = "README.md"
@@ -20,10 +20,10 @@ classifiers = [
 dependencies = ["numpy>=1.23", "scipy>=1.10"]
 
 [project.urls]
-Homepage = "https://github.com/beriloosantos/klfield"
-Source = "https://github.com/beriloosantos/klfield"
-Issues = "https://github.com/beriloosantos/klfield/issues"
-Changelog = "https://github.com/beriloosantos/klfield/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/beriloosantos/klfields"
+Source = "https://github.com/beriloosantos/klfields"
+Issues = "https://github.com/beriloosantos/klfields/issues"
+Changelog = "https://github.com/beriloosantos/klfields/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 io = ["meshio>=5"]
@@ -32,9 +32,9 @@ test = ["pytest>=7", "meshio>=5"]
 demos = ["matplotlib>=3.6", "meshio>=5", "nbformat", "nbclient", "ipykernel"]
 
 [tool.scikit-build]
-wheel.packages = ["src/klfield"]
+wheel.packages = ["src/klfields"]
 cmake.build-type = "Release"
-sdist.include = ["src/klfield/_core/*"]
+sdist.include = ["src/klfields/_core/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

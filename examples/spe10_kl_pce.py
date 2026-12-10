@@ -1,7 +1,7 @@
 """KLE + PCE uncertainty propagation for Darcy flow on the SPE10 layer.
 
 The workflow of de Oliveira Santos et al. (2025, Gas Sci. Eng. 142:205710), with a
-single-phase Darcy problem from klfield's built-in FE toolkit in place of the foam
+single-phase Darcy problem from klfields's built-in FE toolkit in place of the foam
 simulator, so that it runs anywhere with NumPy/SciPy (+ chaospy for the PCE):
 
   1. mean field: log10 K of the SPE10 layer (block-averaged to the mesh nodes)
@@ -22,10 +22,10 @@ import time
 
 import numpy as np
 
-import klfield as kf
-from klfield import fem
-from klfield import mesh as km
-from klfield.applications.porous_media import DARCY_TO_M2
+import klfields as kf
+from klfields import fem
+from klfields import mesh as km
+from klfields.applications.porous_media import DARCY_TO_M2
 
 LX, LY = 3.67, 1.0
 

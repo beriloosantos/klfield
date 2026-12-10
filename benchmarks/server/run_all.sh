@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Server benchmark campaign for the klfield paper.
+# Server benchmark campaign for the klfields paper.
 #
 #   bash benchmarks/server/run_all.sh            # everything (CPU + GPU if CuPy finds one)
 #   STAGES="packages" bash benchmarks/server/run_all.sh
@@ -10,11 +10,11 @@
 #
 # Stages (each resumable/safe to rerun; outputs in outputs/server/<stage>):
 #   tests     full test suite (CPU + GPU) on this machine
-#   packages  klfield vs OpenTURNS vs UQpy, eigenvalues/eigenfunctions vs exact reference,
+#   packages  klfields vs OpenTURNS vs UQpy, eigenvalues/eigenfunctions vs exact reference,
 #             SPE10 domain, up to ~2e5 nodes (dense runs skipped when RAM is short)
 #   scaling   3D cube (exact reference) and LV meshes, 1e4..1e6 nodes, CPU/GPU, FP64/mixed
 #   threads   CPU strong scaling (OpenMP threads) at 1e5 nodes
-#   spe10     legacy algorithm vs klfield on SPE10 grids (eigen errors + speedup)
+#   spe10     legacy algorithm vs klfields on SPE10 grids (eigen errors + speedup)
 #   figures   paper/figures from the JSON results
 set -euo pipefail
 cd "$(dirname "$0")/../.."
@@ -37,12 +37,12 @@ renice -n "${NICE:-10}" $$ >/dev/null 2>&1 || true   # low priority, inherited b
 mkdir -p "$OUT"
 
 GPU_FLAG=""
-if $PY -c "import klfield.gpu as g; raise SystemExit(0 if g.HAS_GPU else 1)" 2>/dev/null; then
-  GPU_FLAG="--gpu"; echo "GPU: $($PY -c 'import klfield.gpu as g; print(g.device_info())')"
+if $PY -c "import klfields.gpu as g; raise SystemExit(0 if g.HAS_GPU else 1)" 2>/dev/null; then
+  GPU_FLAG="--gpu"; echo "GPU: $($PY -c 'import klfields.gpu as g; print(g.device_info())')"
 else
   echo "GPU: none (CPU-only campaign)"
 fi
-$PY -c "import klfield, numpy, scipy; print('klfield', klfield.__version__, '| numpy', numpy.__version__, '| scipy', scipy.__version__)"
+$PY -c "import klfields, numpy, scipy; print('klfields', klfields.__version__, '| numpy', numpy.__version__, '| scipy', scipy.__version__)"
 echo "CPU: $(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2) | $(env -u OMP_NUM_THREADS -u OMP_THREAD_LIMIT nproc) logical CPUs, OMP_NUM_THREADS=$OMP_NUM_THREADS, RAM $(free -g | awk '/Mem/{print $2}') GB, cap ${MEM_CAP_GB:-none}"
 
 for stage in $STAGES; do

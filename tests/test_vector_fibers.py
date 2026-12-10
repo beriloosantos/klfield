@@ -1,8 +1,8 @@
 import numpy as np
 
-import klfield as kf
-from klfield import mesh as km
-from klfield.applications.fibers import mean_dispersion_index, perturb_fibers
+import klfields as kf
+from klfields import mesh as km
+from klfields.applications.fibers import mean_dispersion_index, perturb_fibers
 
 
 def test_vector_kl_covariance():
@@ -40,7 +40,7 @@ def test_mdi_limits():
 
 
 def test_perturb_frame_axes():
-    from klfield.applications.fibers import perturb_frame, sample_frame_angles
+    from klfields.applications.fibers import perturb_frame, sample_frame_angles
 
     rng = np.random.default_rng(2)
     n = 50
@@ -59,7 +59,7 @@ def test_perturb_frame_axes():
 
 
 def test_sample_frame_angles_iso_aniso():
-    from klfield.applications.fibers import sample_frame_angles
+    from klfields.applications.fibers import sample_frame_angles
 
     m = km.rectangle(1.0, 1.0, 10, 10)
     k1 = kf.solve(m, kf.SquaredExponential(sigma=0.1, length_scale=0.3), 8)
@@ -72,7 +72,7 @@ def test_sample_frame_angles_iso_aniso():
 
 
 def test_grid_dispersion_index_limits():
-    from klfield.applications.fibers import grid_dispersion_index
+    from klfields.applications.fibers import grid_dispersion_index
 
     rng = np.random.default_rng(1)
     pts = rng.random((20000, 3))

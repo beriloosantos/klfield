@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to klfield are listed here. The format follows
+All notable changes to klfields are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [semantic versioning](https://semver.org/) (0.x: the API may still change).
 
@@ -25,11 +25,11 @@ First public release.
 - `KLExpansion`: sampling with user germs, `variance_fraction` from the operator
   trace, `truncate`, Nyström `evaluate_modes`, save/load.
 - Vector fields with correlated components (`vector_kl`).
-- `klfield.fem` (P1 stiffness, gradients, Dirichlet solves), mesh I/O through
+- `klfields.fem` (P1 stiffness, gradients, Dirichlet solves), mesh I/O through
   meshio, VTU output.
 - Applications: log-normal permeability, left-ventricle meshes and rule-based
   fibres, fibre perturbation and dispersion metrics.
 - Demos (scripts and notebooks), examples, benchmarks, tests.
 
-[Unreleased]: https://github.com/beriloosantos/klfield/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/beriloosantos/klfield/releases/tag/v0.1.0
+[Unreleased]: https://github.com/beriloosantos/klfields/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/beriloosantos/klfields/releases/tag/v0.1.0

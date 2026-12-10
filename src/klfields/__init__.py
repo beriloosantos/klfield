@@ -1,4 +1,4 @@
-"""klfield: Karhunen-Loeve expansion of random fields on finite element meshes."""
+"""klfields: Karhunen-Loeve expansion of random fields on finite element meshes."""
 
 from . import covariance, mesh
 from .backends import HAS_CPP, HAS_CUDA, available

@@ -1,4 +1,4 @@
-# klfield demos
+# klfields demos
 
 Short, runnable tutorials. Each demo exists as a plain script (`NN_name.py`, cells marked with `# %%`) and as a
 Jupyter notebook (`NN_name.ipynb`, with outputs and figures). The scripts are the source: edit them and rebuild the
@@ -18,7 +18,7 @@ notebooks with `python demos/build_notebooks.py`.
 ## Running
 
 ```bash
-# from the repository root, with klfield installed (pip install -e .)
+# from the repository root, with klfields installed (pip install -e .)
 python demos/01_quickstart.py               # as a script (figures open in windows)
 jupyter lab demos/                          # or open the notebooks
 

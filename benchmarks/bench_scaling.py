@@ -1,4 +1,4 @@
-"""Large-scale 3D scaling of klfield (server benchmark): eigenvalues/eigenfunctions, time, memory.
+"""Large-scale 3D scaling of klfields (server benchmark): eigenvalues/eigenfunctions, time, memory.
 
 Cases
   cube  unit cube [0,1]^3, Kuhn-split box mesh, squared exponential kernel (sigma 1,
@@ -50,8 +50,8 @@ PRESETS = {
 
 # ---------------------------------------------------------------- meshes
 def make_mesh(case, n_target):
-    import klfield.mesh as km
-    from klfield.applications.lv import lv_ellipsoid
+    import klfields.mesh as km
+    from klfields.applications.lv import lv_ellipsoid
 
     if case == "cube":
         N = max(2, round(n_target ** (1 / 3)) - 1)
@@ -126,13 +126,13 @@ VARIANT_KW = {
 
 
 def child(case, n_target, variant, out):
-    import klfield as kf
+    import klfields as kf
 
     mesh = make_mesh(case, n_target)
     cov = kf.SquaredExponential(sigma=1.0, length_scale=ELL[case])
     kw = dict(VARIANT_KW[variant], memory_limit_gb=8.0)
     if variant.startswith("gpu"):
-        import klfield.mesh as km
+        import klfields.mesh as km
 
         kf.solve(km.box(1, 1, 1, 4, 4, 4), cov, 4, **kw)  # warm-up: CUDA context + NVRTC
 
@@ -186,7 +186,7 @@ def main():
 
     sys.path.insert(0, os.path.join(HERE, "..", "src"))
     sys.path.insert(0, HERE)
-    import klfield.mesh as km
+    import klfields.mesh as km
     from bench_packages import machine_info
 
     preset = PRESETS[args.preset or "laptop"]

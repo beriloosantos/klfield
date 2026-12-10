@@ -2,7 +2,7 @@
 
 The package deliberately does not depend on FEniCS: the KL Galerkin problem only
 needs nodal coordinates and the P1 mass matrix. Users of FEniCS/dolfinx,
-scikit-fem, etc. can pass their own mass matrix to :func:`klfield.solve`.
+scikit-fem, etc. can pass their own mass matrix to :func:`klfields.solve`.
 """
 
 from __future__ import annotations
@@ -116,7 +116,7 @@ def read(path: str, cell_type: str | None = None) -> Mesh:
     try:
         import meshio
     except ImportError as e:  # pragma: no cover
-        raise ImportError("klfield.mesh.read requires meshio: pip install klfield[io]") from e
+        raise ImportError("klfields.mesh.read requires meshio: pip install klfields[io]") from e
     m = meshio.read(path)
     order = ["tetra", "triangle", "line"] if cell_type is None else [cell_type]
     for ct in order:

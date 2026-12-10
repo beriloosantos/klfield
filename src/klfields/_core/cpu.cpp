@@ -17,8 +17,8 @@
 #include "kernels.hpp"
 
 namespace py = pybind11;
-using klfield::correlation_from_r2;
-using klfield::KernelParams;
+using klfields::correlation_from_r2;
+using klfields::KernelParams;
 
 using CArray = py::array_t<double, py::array::c_style | py::array::forcecast>;
 
@@ -188,7 +188,7 @@ py::array_t<double> matmat(const CArray& coords, int kind, double sigma2, double
     double* y = out.mutable_data();
     {
         py::gil_scoped_release release;
-        using namespace klfield;
+        using namespace klfields;
         switch (kind) {
             case SQUARED_EXPONENTIAL: detail::matmat_dim<SQUARED_EXPONENTIAL>(p, kp, sigma2, x, m, y); break;
             case EXPONENTIAL: detail::matmat_dim<EXPONENTIAL>(p, kp, sigma2, x, m, y); break;
@@ -241,7 +241,7 @@ void set_threads(int n) {
 }  // namespace
 
 PYBIND11_MODULE(_cpu, m) {
-    m.doc() = "klfield CPU backend (C++/OpenMP)";
+    m.doc() = "klfields CPU backend (C++/OpenMP)";
     m.def("dense", &dense, py::arg("coords"), py::arg("kind"), py::arg("sigma2"), py::arg("param"), py::arg("table"), py::arg("rmax"));
     m.def("packed", &packed, py::arg("coords"), py::arg("kind"), py::arg("sigma2"), py::arg("param"), py::arg("table"), py::arg("rmax"));
     m.def("matmat", &matmat, py::arg("coords"), py::arg("kind"), py::arg("sigma2"), py::arg("param"), py::arg("table"), py::arg("rmax"),

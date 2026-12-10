@@ -2,9 +2,9 @@ import numpy as np
 import pytest
 from scipy.optimize import brentq
 
-import klfield as kf
-from klfield import mesh as km
-from klfield.backends import CovarianceOperator
+import klfields as kf
+from klfields import mesh as km
+from klfields.backends import CovarianceOperator
 
 
 def exp_kernel_eigenvalues(a, b, n):
@@ -52,7 +52,7 @@ def test_backends_agree(cov):
 
 
 def test_dense_packed_matmat_consistent():
-    from klfield.backends import CovarianceOperator
+    from klfields.backends import CovarianceOperator
 
     rng = np.random.default_rng(0)
     pts = rng.random((300, 3))
@@ -126,7 +126,7 @@ def test_rational_quadratic_and_default():
 @pytest.mark.parametrize("cov,k", [(kf.Exponential(length_scale=0.1), 40),  # slow decay, forces restarts
                                    (kf.SquaredExponential(length_scale=2.0), 8)])  # spectrum near round-off
 def test_block_krylov_hard_spectra(cov, k):
-    from klfield.eigensolvers import block_krylov
+    from klfields.eigensolvers import block_krylov
 
     m = km.rectangle(1.0, 1.0, 30, 30)
     M = km.mass_matrix(m)
