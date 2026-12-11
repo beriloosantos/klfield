@@ -5,6 +5,7 @@ Karhunen-Loève (KL) expansion of scalar and vector Gaussian random fields on
 backend, and matrix-free solvers whose memory grows linearly with mesh size.
 
 [![tests](https://github.com/beriloosantos/klfields/actions/workflows/tests.yml/badge.svg)](https://github.com/beriloosantos/klfields/actions/workflows/tests.yml)
+[![PyPI](https://img.shields.io/pypi/v/klfields.svg)](https://pypi.org/project/klfields/)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25071678.svg)](https://doi.org/10.5281/zenodo.25071678)
 
 > Status: alpha (0.1.0). The API may still change; see [CHANGELOG.md](CHANGELOG.md).
